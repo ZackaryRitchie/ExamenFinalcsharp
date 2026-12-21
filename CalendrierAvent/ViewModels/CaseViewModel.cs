@@ -1,9 +1,11 @@
 ﻿using CalendrierAvent.Data.Models;
 using CalendrierAvent.Data.Models.EnumPersonnalises;
+using System.Collections.ObjectModel;
+using System.ComponentModel.DataAnnotations;
 
 namespace CalendrierAvent.ViewModels
 {
-    public class CaseViewModel : BaseViewModel
+    public class CaseViewModel : ValidableViewModel
     {
         private readonly Case _case;
 
@@ -14,16 +16,25 @@ namespace CalendrierAvent.ViewModels
         public CaseViewModel(Case uneCase)
         {
             _case = uneCase;
+
+            _errors.Add(nameof(Jour), new ObservableCollection<ValidationResult>());
+            _errors.Add(nameof(Titre), new ObservableCollection<ValidationResult>());
+
+            Validate(Jour,nameof(Jour));
+            Validate(Titre,nameof(Titre));
+
         }
 
         public int Id => _case.Id;
 
+        [Required(ErrorMessage =" la date est requis")]
+        [Range(1,24, ErrorMessage =" la date doit être entre 1 et 24")]
         public int Jour
         {
             get => _case.Jour;
             set
             {
-                if (_case.Jour != value)
+                if (_case.Jour != value && Validate(value))
                 {
                     _case.Jour = value;
                     RaisePropertyChanged();
@@ -31,12 +42,14 @@ namespace CalendrierAvent.ViewModels
             }
         }
 
+        [Required(ErrorMessage ="le titre est requis")]
+        [StringLength(50,MinimumLength =3,ErrorMessage ="le titre doit être entre 3 et 50 charactère")]
         public string Titre
         {
             get => _case.Titre;
             set
             {
-                if (_case.Titre != value)
+                if (_case.Titre != value && Validate(value))
                 {
                     _case.Titre = value;
                     RaisePropertyChanged();

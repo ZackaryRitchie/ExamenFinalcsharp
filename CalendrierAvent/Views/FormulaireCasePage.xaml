@@ -4,6 +4,7 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:CalendrierAvent.Views"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d">
 
@@ -57,12 +58,16 @@
                     CornerRadius="8">
                     <!--  12 entre les champs  -->
                     <StackPanel Spacing="12">
-
                         <StackPanel>
                             <NumberBox
                                 Header="Jour (1 à 24)"
                                 SpinButtonPlacementMode="Inline"
-                                Value="{x:Bind ViewModel.NouvelleCase.Jour}" />
+                                Value="{x:Bind ViewModel.NouvelleCase.Jour, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                            <ItemsView AutomationProperties.Name="Erreurs de la date" Foreground="Red" ItemsSource="{x:Bind ViewModel.NouvelleCase.GetErrors('Jour'), Mode=OneWay}">
+                                <ItemsView.Resources>
+                                    <SolidColorBrush x:Key="ItemContainerPointerOverBackground" Color="Transparent" />
+                                </ItemsView.Resources>
+                            </ItemsView>
                         </StackPanel>
 
                         <StackPanel>
@@ -70,7 +75,12 @@
                                 Header="Titre"
                                 MaxLength="50"
                                 PlaceholderText="Ex. : Biscuits au gingembre"
-                                Text="{x:Bind ViewModel.NouvelleCase.Titre}" />
+                                Text="{x:Bind ViewModel.NouvelleCase.Titre, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                            <ItemsView AutomationProperties.Name="Erreurs du Titre" Foreground="Red" ItemsSource="{x:Bind ViewModel.NouvelleCase.GetErrors('Titre'), Mode=OneWay}">
+                                <ItemsView.Resources>
+                                    <SolidColorBrush x:Key="ItemContainerPointerOverBackground" Color="Transparent" />
+                                </ItemsView.Resources>
+                            </ItemsView>
                         </StackPanel>
 
                         <TextBox
