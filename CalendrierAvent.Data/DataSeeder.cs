@@ -49,11 +49,34 @@ namespace CalendrierAvent.Data
         /// </summary>
         private void SeedParticipants()
         {
+
             // Seulement si la table est vide
             if (_context.Participants.Any())
             {
                 return;
             }
+            _context.Participants.AddRange(
+                //sans équipe
+                new Participant("Anna","Smith"),
+                new Participant("John","Bourgois"),
+                //avec équipe
+                new Participant(
+                    "Bob",
+                    "octobre",
+                    _context.Equipes.FirstOrDefault(m => m.Nom == "Sciences de la nature").Id,
+                    _context.Equipes.FirstOrDefault(m => m.Nom == "Sciences de la nature")),
+                new Participant(
+                    "Johnny",
+                    "BoisVert",
+                    _context.Equipes.FirstOrDefault(m=>m.Nom == "Comité des fêtes").Id,
+                    _context.Equipes.FirstOrDefault(m => m.Nom == "Comité des fêtes"))
+                );
+            _context.SaveChanges();
+
+            _context.Equipes.FirstOrDefault(m => m.Nom == "Comité des fêtes").Participants.AddRange(_context.Participants.FirstOrDefault(m=>m.Nom=="BoisVert" && m.Prenom== "Johnny"));
+            _context.Equipes.FirstOrDefault(m => m.Nom == "Sciences de la nature").Participants.AddRange(_context.Participants.FirstOrDefault(m => m.Nom == "octobre" && m.Prenom == "Bob"));
+            _context.SaveChanges ();
+
         }
 
         /// <summary>

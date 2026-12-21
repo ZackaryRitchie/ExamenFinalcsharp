@@ -15,5 +15,20 @@
         public Equipe? Equipe { get; set; }
 
         // TODO: Question 7 : relation N:M avec Case
+        
+
+        public Participant(string prenom, string nom,int equipeid, Equipe equipe)
+        {
+            Prenom=prenom;
+            Nom=nom;
+            EquipeId=equipeid;
+            Equipe = equipe;
+        }
+
+        public Participant(string prenom, string nom) 
+        {
+            Prenom = prenom;
+            Nom = nom;
+        }
     }
 }
