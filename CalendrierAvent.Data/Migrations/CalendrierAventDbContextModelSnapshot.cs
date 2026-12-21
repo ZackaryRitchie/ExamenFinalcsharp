@@ -59,6 +59,21 @@ namespace CalendrierAvent.Data.Migrations
                     b.ToTable("Equipes");
                 });
 
+            modelBuilder.Entity("CalendrierAvent.Data.Models.Ouverture", b =>
+                {
+                    b.Property<int>("ParticipantId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("CaseId")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("ParticipantId", "CaseId");
+
+                    b.HasIndex("CaseId");
+
+                    b.ToTable("Ouverture");
+                });
+
             modelBuilder.Entity("CalendrierAvent.Data.Models.Participant", b =>
                 {
                     b.Property<int>("Id")
@@ -83,6 +98,25 @@ namespace CalendrierAvent.Data.Migrations
                     b.ToTable("Participants");
                 });
 
+            modelBuilder.Entity("CalendrierAvent.Data.Models.Ouverture", b =>
+                {
+                    b.HasOne("CalendrierAvent.Data.Models.Case", "Cases")
+                        .WithMany("Ouverture")
+                        .HasForeignKey("CaseId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("CalendrierAvent.Data.Models.Participant", "Participant")
+                        .WithMany("Ouverture")
+                        .HasForeignKey("ParticipantId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Cases");
+
+                    b.Navigation("Participant");
+                });
+
             modelBuilder.Entity("CalendrierAvent.Data.Models.Participant", b =>
                 {
                     b.HasOne("CalendrierAvent.Data.Models.Equipe", "Equipe")
@@ -93,9 +127,19 @@ namespace CalendrierAvent.Data.Migrations
                     b.Navigation("Equipe");
                 });
 
+            modelBuilder.Entity("CalendrierAvent.Data.Models.Case", b =>
+                {
+                    b.Navigation("Ouverture");
+                });
+
             modelBuilder.Entity("CalendrierAvent.Data.Models.Equipe", b =>
                 {
                     b.Navigation("Participants");
+                });
+
+            modelBuilder.Entity("CalendrierAvent.Data.Models.Participant", b =>
+                {
+                    b.Navigation("Ouverture");
                 });
 #pragma warning restore 612, 618
         }

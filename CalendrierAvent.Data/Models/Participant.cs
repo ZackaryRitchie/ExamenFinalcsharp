@@ -15,7 +15,8 @@
         public Equipe? Equipe { get; set; }
 
         // TODO: Question 7 : relation N:M avec Case
-        
+        public ICollection<Ouverture> Ouverture { get; set; }
+            = new List<Ouverture>();
 
         public Participant(string prenom, string nom,int equipeid, Equipe equipe)
         {
