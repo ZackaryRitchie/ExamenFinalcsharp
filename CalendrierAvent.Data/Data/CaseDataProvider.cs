@@ -68,6 +68,8 @@ namespace CalendrierAvent.Data.Data
         /// <returns>La liste des identifiants des cases ouvertes</returns>
         public List<int> GetIdsCasesOuvertes(int participantId)
         {
+            //debut
+            //return _context.Cases.Where(m => m.Id == _context.Ouverture.Id);
             return new List<int>();
         }
 
