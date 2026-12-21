@@ -33,7 +33,7 @@
                 </NavigationViewItem.Icon>
             </NavigationViewItem>
 
-            <NavigationViewItem Content="Gestion des cases" Tag="CalendrierAvent.Views.GestionCasesPage">
+            <NavigationViewItem Content="Gestion des cases" Tag="CalendrierAvent.Views.GestionCasePage">
                 <NavigationViewItem.Icon>
                     <FontIcon Glyph="&#xE70F;" />
                 </NavigationViewItem.Icon>

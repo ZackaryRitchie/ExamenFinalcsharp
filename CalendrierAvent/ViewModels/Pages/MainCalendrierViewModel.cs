@@ -122,6 +122,7 @@ namespace CalendrierAvent.ViewModels.Pages
             List<int> idsCasesOuvertes = _caseDataProvider.GetIdsCasesOuvertes(ParticipantSelectionne.Id);
             foreach (CaseCalendrierViewModel caseOuverte in Cases)
             {
+
                 caseOuverte.EstOuverte = idsCasesOuvertes.Contains(caseOuverte.Id);
             }
 
