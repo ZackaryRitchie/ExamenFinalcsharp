@@ -14,6 +14,8 @@ namespace CalendrierAvent.Data.Data
         /// </summary>
         List<Participant> GetParticipantsSansEquipe();
 
+        void AssignerEquipe(int participantId, int equipeId);
+
         /// <summary>
         /// Retire un participant de son équipe. Le participant reste dans la base de données.
         /// </summary>

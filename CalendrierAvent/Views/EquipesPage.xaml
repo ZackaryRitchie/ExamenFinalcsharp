@@ -91,7 +91,7 @@
                             Margin="0,8"
                             AutomationProperties.Name="Liste des équipes"
                             ItemsSource="{x:Bind ViewModel.Equipes, Mode=OneWay}"
-                            SelectedItem="{x:Bind ViewModel.EquipeSelectionnee, Mode=TwoWay}"
+                            SelectedItem="{x:Bind ViewModel.EquipeSelectionnee, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                             SelectionMode="Single">
                             <ListView.ItemTemplate>
                                 <DataTemplate x:DataType="viewmodels:EquipeViewModel">

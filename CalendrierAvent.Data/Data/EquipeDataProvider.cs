@@ -27,6 +27,21 @@ namespace CalendrierAvent.Data.Data
                 .ToList();
         }
 
+
+        public void AssignerParticipants(int participantId, int equipeId)
+        {
+            Participant? participant = _context.Participants.Find(participantId);
+            Equipe? equipe = _context.Equipes.Find(equipeId);
+
+            if (participant != null && equipe != null)
+            {
+                equipe.Participants.Add(participant);
+                _context.SaveChanges();
+
+            }
+        }
+
+
         /// <summary>
         /// Supprime une équipe de la base de données. Ses participants restent dans la base de données,
         /// sans équipe (la relation est configurée en SetNull).
@@ -35,7 +50,17 @@ namespace CalendrierAvent.Data.Data
         /// <returns>Vrai si l'équipe a été supprimée, faux si elle n'existe pas</returns>
         public bool SupprimerEquipe(int equipeId)
         {
-            throw new NotImplementedException();
+            Equipe? equipe = _context.Equipes.Find(equipeId);
+
+            if (equipe != null)
+            {
+                _context.Equipes.Remove(equipe);
+                return true;
+            }
+            return false;
         }
+
+
+
     }
 }

@@ -8,6 +8,10 @@ namespace CalendrierAvent.ViewModels
     {
         private readonly Equipe _equipe;
 
+        public List<ParticipantViewModel> Membres { get; }
+
+
+        public string NombreParticipantsTexte;
         /// <summary>
         /// Crée le ViewModel d'une équipe et de ses membres, triés par prénom
         /// </summary>
@@ -21,15 +25,14 @@ namespace CalendrierAvent.ViewModels
             {
                 Membres.Add(new ParticipantViewModel(participant));
             }
+            NombreParticipantsTexte= $"{Membres.Count()} participant(s)";
         }
 
         public int Id => _equipe.Id;
 
         public string Nom => _equipe.Nom;
 
-        public List<ParticipantViewModel> Membres { get; }
 
-        public string NombreParticipantsTexte => $"{Membres.Count} participant(s)";
 
         private int _totalPoints;
 
